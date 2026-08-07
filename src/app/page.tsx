@@ -313,9 +313,15 @@ export default function HomePage() {
                           <p className="mb-0 font-display text-xl font-semibold tracking-[-0.025em]">
                             {item.name}
                           </p>
-                          {item.status === "In progress" ? (
-                            <span className="mono-label border border-accent px-2 py-0.5 text-accent">
-                              In progress
+                          {item.status !== "Completed" ? (
+                            <span
+                              className={
+                                item.status === "In progress"
+                                  ? "mono-label border border-accent px-2 py-0.5 text-accent"
+                                  : "mono-label border border-border px-2 py-0.5 text-muted-foreground"
+                              }
+                            >
+                              {item.status}
                             </span>
                           ) : null}
                         </div>

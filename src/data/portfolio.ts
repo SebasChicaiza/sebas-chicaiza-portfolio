@@ -404,9 +404,9 @@ export const certifications = [
   },
   {
     name: "CompTIA Security+",
-    detail: "Certification preparation",
-    date: "In progress",
-    status: "In progress",
+    detail: "Certification completed",
+    date: "Expired May 2026",
+    status: "Expired",
   },
   {
     name: "Google Cloud Associate Cloud Engineer",
