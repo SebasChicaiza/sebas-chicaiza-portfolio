@@ -35,14 +35,14 @@ export type Project = {
 export const profile = {
   name: "Sebastian Chicaiza",
   title:
-    "Software Engineer | Backend, Automation, Integrations & AI Systems",
+    "Product Engineer | Software & AI, end to end",
   location: "Quito, Ecuador",
   timezone: "UTC-5",
   email: "sebastian.erazo275@gmail.com",
   linkedin: "https://www.linkedin.com/in/sebastian-chicaiza",
   github: "https://github.com/SebasChicaiza",
   availability:
-    "I’m open to backend and AI roles or freelance projects, remote or in Quito.",
+    "I’m open to product, backend, and AI roles or projects, remote or in Quito.",
   authorization:
     "I have work authorization in Ecuador; sponsorship is required outside Ecuador.",
   languages: ["Spanish (native)", "English (CEFR C2, Cambridge CAE Grade A)"],

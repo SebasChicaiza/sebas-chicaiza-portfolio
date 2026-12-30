@@ -24,10 +24,10 @@ export function localePath(locale: Locale, path = "/") {
 
 const en = {
   meta: {
-    title: "Sebastian Chicaiza | Backend & AI Software Engineer",
+    title: "Sebastian Chicaiza | Product Engineer, Software & AI",
     description:
-      "Software engineer in Quito building app backends, API integrations, automations, and AI systems for real businesses.",
-    jobTitle: "Backend & AI Software Engineer",
+      "Product engineer in Quito. I work with businesses to understand what they need, design the solution, and deliver software and AI systems end to end.",
+    jobTitle: "Product Engineer, Software & AI",
     ogLocale: "en_US",
   },
   nav: {
@@ -42,16 +42,16 @@ const en = {
     toDark: "Switch to dark theme",
   },
   hero: {
-    eyebrow: "Backend & AI software engineer",
-    lead: "I build backends for apps and internal tools, plus the AI workflows running behind them.",
-    sub: "I work out of Quito and lead systems that are already in production.",
+    eyebrow: "Product engineer · Software & AI",
+    lead: "I sit down with the people running the business, figure out what they need, design the solution, and deliver it working.",
+    sub: "I handle it end to end, from the first conversation to the software and AI people end up using. Some teams call that a forward-deployed engineer.",
     email: "Send me an email",
     signal: "Right now",
     available: "Open to talk",
     facts: [
       ["Now", "Leading Mundo Textil’s internal app and Planeiro’s backend and AI"],
       ["Based in", "Quito, Ecuador · UTC-5"],
-      ["Open to", "Backend and AI roles or freelance projects, remote or in Quito"],
+      ["Open to", "Product, backend, and AI work, remote or in Quito"],
       ["Languages", "Spanish (native) · English (C2)"],
     ],
   },
@@ -161,10 +161,10 @@ export type SiteCopy = typeof en;
 
 const es: SiteCopy = {
   meta: {
-    title: "Sebastian Chicaiza | Ingeniero de backend e IA",
+    title: "Sebastian Chicaiza | Product engineer, software e IA",
     description:
-      "Ingeniero de software en Quito. Desarrollo backends para aplicaciones, integraciones con sistemas de negocio y flujos con IA.",
-    jobTitle: "Ingeniero de software, backend e IA",
+      "Product engineer en Quito. Hablo con los negocios, entiendo qué necesitan, diseño la solución y entrego sistemas de software e IA de principio a fin.",
+    jobTitle: "Product engineer, software e IA",
     ogLocale: "es_EC",
   },
   nav: {
@@ -179,16 +179,16 @@ const es: SiteCopy = {
     toDark: "Cambiar al tema oscuro",
   },
   hero: {
-    eyebrow: "Ingeniero de backend e IA",
-    lead: "Programo el backend de aplicaciones y sistemas internos, y uso IA solo donde de verdad ayuda.",
-    sub: "Trabajo desde Quito y lidero sistemas que ya están en producción.",
+    eyebrow: "Product engineer · Software e IA",
+    lead: "Me siento con la gente del negocio, entiendo qué necesita, diseño la solución y la entrego funcionando.",
+    sub: "Me encargo de todo el camino: desde la primera conversación hasta el software y la IA que la gente termina usando.",
     email: "Escríbeme",
     signal: "Ahora mismo",
     available: "Abierto a conversar",
     facts: [
       ["Ahora", "Lidero la plataforma interna de Mundo Textil y el backend e IA de Planeiro"],
       ["Ubicación", "Quito, Ecuador · UTC-5"],
-      ["Abierto a", "Proyectos o puestos de backend e IA, en remoto o en Quito"],
+      ["Abierto a", "Proyectos y puestos de producto, backend e IA, en remoto o en Quito"],
       ["Idiomas", "Español nativo · Inglés C2"],
     ],
   },
@@ -241,7 +241,7 @@ const es: SiteCopy = {
   contact: {
     eyebrow: "Contacto",
     title: "¿Tienes algo en mente? Hablemos.",
-    body: "Abierto a puestos y proyectos de backend e IA, en remoto o en Quito. Tengo autorización de trabajo en Ecuador; fuera del país necesito patrocinio de visa.",
+    body: "Abierto a proyectos y puestos de producto, backend e IA, en remoto o en Quito. Tengo autorización de trabajo en Ecuador; fuera del país necesito patrocinio de visa.",
   },
   study: {
     back: "Proyectos destacados",
