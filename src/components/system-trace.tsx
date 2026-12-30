@@ -1,9 +1,13 @@
-export function SystemTrace() {
+import { getContent, type Locale } from "@/data/site";
+
+export function SystemTrace({ locale }: { locale: Locale }) {
+  const { trace } = getContent(locale).copy;
+
   return (
     <figure className="system-trace" aria-hidden="true">
       <figcaption className="system-trace__caption">
-        <span>System trace</span>
-        <span>Guardrails active</span>
+        <span>{trace.title}</span>
+        <span>{trace.state}</span>
       </figcaption>
 
       <svg
@@ -50,10 +54,10 @@ export function SystemTrace() {
         </g>
 
         <g className="system-trace__labels">
-          <text x="28" y="31">INPUT</text>
-          <text x="256" y="90">GOVERN</text>
-          <text x="432" y="149">PROVE</text>
-          <text x="488" y="193">ACT</text>
+          <text x="28" y="31">{trace.input}</text>
+          <text x="256" y="90">{trace.govern}</text>
+          <text x="432" y="149">{trace.prove}</text>
+          <text x="488" y="193">{trace.act}</text>
         </g>
       </svg>
     </figure>

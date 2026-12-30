@@ -3,32 +3,28 @@ import type { CSSProperties } from "react";
 
 import { ProjectFeature } from "@/components/project-feature";
 import { SystemTrace } from "@/components/system-trace";
-import {
-  additionalProjects,
-  certifications,
-  education,
-  featuredProjects,
-  profile,
-  skillGroups,
-} from "@/data/portfolio";
+import { profile } from "@/data/portfolio";
+import { getContent, type Locale } from "@/data/site";
 
-export default function HomePage() {
+export function HomePage({ locale }: { locale: Locale }) {
+  const { copy, featured, additional, skillGroups, education, certifications } =
+    getContent(locale);
+
   return (
     <main id="main-content" tabIndex={-1}>
       <section className="site-shell flex min-h-[calc(100dvh-4rem)] items-center py-16 md:py-24">
         <div className="section-grid w-full items-end">
           <div className="md:col-span-8">
-            <p className="eyebrow">Backend & AI systems engineer</p>
+            <p className="eyebrow">{copy.hero.eyebrow}</p>
             <h1 className="display-title">
               Sebastian
               <span className="block text-accent">Chicaiza.</span>
             </h1>
             <p className="mb-5 max-w-3xl font-display text-xl font-medium leading-snug tracking-[-0.025em] text-foreground md:text-3xl">
-              I build backend systems, automations, and AI agents that still
-              behave when the real world gets messy.
+              {copy.hero.lead}
             </p>
             <p className="body-large mb-9">
-              Junior by years. An owner by experience.
+              {copy.hero.sub}
             </p>
             <div className="flex flex-wrap gap-3">
               <a
@@ -36,7 +32,7 @@ export default function HomePage() {
                 className="button-primary"
               >
                 <Mail aria-hidden="true" className="size-4" />
-                Email Sebastian
+                {copy.hero.email}
               </a>
               <a
                 href={profile.github}
@@ -52,44 +48,25 @@ export default function HomePage() {
 
           <aside className="surface-panel hero-console mt-4 p-5 md:col-span-4 md:mt-0 md:p-7">
             <div className="mb-8 flex items-center justify-between gap-4 border-b border-border pb-4">
-              <span className="mono-label">Current signal</span>
+              <span className="mono-label">{copy.hero.signal}</span>
               <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                 <span
                   className="availability-pulse size-2 rounded-full bg-accent"
                   aria-hidden="true"
                 />
-                Available
+                {copy.hero.available}
               </span>
             </div>
-            <SystemTrace />
+            <SystemTrace locale={locale} />
             <dl className="grid gap-6">
-              <div>
-                <dt className="mono-label mb-2 text-muted-foreground">Seeking</dt>
-                <dd className="m-0 leading-snug">
-                  Full-time backend and AI engineering roles
-                </dd>
-              </div>
-              <div>
-                <dt className="mono-label mb-2 text-muted-foreground">Based</dt>
-                <dd className="m-0 leading-snug">
-                  {profile.location} · {profile.timezone}
-                </dd>
-              </div>
-              <div>
-                <dt className="mono-label mb-2 text-muted-foreground">Mobility</dt>
-                <dd className="m-0 leading-snug">
-                  Remote across the Americas · Open to relocation
-                  <span className="mt-1 block text-sm text-muted-foreground">
-                    Sponsorship required outside Ecuador.
-                  </span>
-                </dd>
-              </div>
-              <div>
-                <dt className="mono-label mb-2 text-muted-foreground">Languages</dt>
-                <dd className="m-0 leading-snug">
-                  Spanish, native · English, CEFR C2
-                </dd>
-              </div>
+              {copy.hero.facts.map(([term, detail]) => (
+                <div key={term}>
+                  <dt className="mono-label mb-2 text-muted-foreground">
+                    {term}
+                  </dt>
+                  <dd className="m-0 leading-snug">{detail}</dd>
+                </div>
+              ))}
             </dl>
           </aside>
         </div>
@@ -102,25 +79,25 @@ export default function HomePage() {
             data-reveal
           >
             <div className="md:col-span-7">
-              <p className="eyebrow">Selected work</p>
+              <p className="eyebrow">{copy.work.eyebrow}</p>
               <h2 className="section-title mb-0">
-                Three projects. Three decisions that mattered.
+                {copy.work.title}
               </h2>
             </div>
             <div className="md:col-span-4 md:col-start-9">
               <p className="body-large mb-0">
-                I wrote these around the hard part of the work: what could go
-                wrong, what I chose, and why that choice held up.
+                {copy.work.intro}
               </p>
             </div>
           </div>
 
           <div>
-            {featuredProjects.map((project, index) => (
+            {featured.map((project, index) => (
               <ProjectFeature
                 key={project.slug}
                 project={project}
                 index={index}
+                locale={locale}
               />
             ))}
           </div>
@@ -131,17 +108,16 @@ export default function HomePage() {
         <div className="site-shell">
           <div className="section-grid mb-14 md:mb-20" data-reveal>
             <div className="md:col-span-7">
-              <p className="eyebrow">More engineering work</p>
-              <h2 className="section-title mb-0">The rest of the work.</h2>
+              <p className="eyebrow">{copy.more.eyebrow}</p>
+              <h2 className="section-title mb-0">{copy.more.title}</h2>
             </div>
             <p className="body-large mb-0 md:col-span-4 md:col-start-9">
-              Different domains and different stacks, with the same habit of
-              making the rules explicit before the code gets clever.
+              {copy.more.intro}
             </p>
           </div>
 
           <div className="border-t border-border">
-            {additionalProjects.map((project, index) => (
+            {additional.map((project, index) => (
               <article
                 key={project.slug}
                 className="work-index-row group grid gap-4 border-b border-border py-7 md:grid-cols-12 md:items-start md:gap-6"
@@ -154,7 +130,7 @@ export default function HomePage() {
               >
                 <div className="md:col-span-1">
                   <span className="mono-label text-muted-foreground">
-                    {String(index + 4).padStart(2, "0")}
+                    {String(index + featured.length + 1).padStart(2, "0")}
                   </span>
                 </div>
                 <div className="md:col-span-3">
@@ -176,7 +152,7 @@ export default function HomePage() {
                       rel="noreferrer"
                       className="inline-flex min-h-11 items-center gap-2 font-medium transition-colors duration-150 hover:text-accent"
                     >
-                      Visit project
+                      {copy.work.visitProject}
                       <ArrowUpRight aria-hidden="true" className="size-4" />
                     </a>
                   ) : (
@@ -194,33 +170,16 @@ export default function HomePage() {
       <section id="about" className="section-space scroll-mt-16">
         <div className="site-shell section-grid" data-reveal>
           <div className="md:col-span-4">
-            <p className="eyebrow">About</p>
+            <p className="eyebrow">{copy.about.eyebrow}</p>
             <h2 className="section-title mb-0">
-              I’m early. I’m not starting from zero.
+              {copy.about.title}
             </h2>
           </div>
           <div className="redline-panel md:col-span-7 md:col-start-6">
             <div className="reading-measure space-y-6 text-lg leading-relaxed text-muted-foreground md:text-xl">
-              <p>
-                I graduated with a B.S. in Information Systems Engineering in
-                July 2026, and I’m looking for my first full-time engineering
-                role. That is the honest version. The other half is that I’ve
-                already had to make production decisions, explain them to
-                clients, and own the result.
-              </p>
-              <p>
-                In October 2025, I founded a small independent software and AI
-                studio. It gave me the chance to handle the whole path:
-                discovery, technical decisions, demos, feedback, and delivery.
-                That is where I delivered Nurburg Imports and business
-                automations for clients.
-              </p>
-              <p>
-                So far, I’ve often been the most senior engineer in the room.
-                I’m proud of what that forced me to learn, but it also makes my
-                next step clear: join a team where I can contribute from day one
-                and have experienced engineers challenge the way I think.
-              </p>
+              {copy.about.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
           </div>
         </div>
@@ -230,12 +189,11 @@ export default function HomePage() {
         <div className="site-shell">
           <div className="section-grid mb-16 md:mb-24" data-reveal>
             <div className="md:col-span-7">
-              <p className="eyebrow">Capabilities</p>
-              <h2 className="section-title mb-0">More than one comfortable stack.</h2>
+              <p className="eyebrow">{copy.skills.eyebrow}</p>
+              <h2 className="section-title mb-0">{copy.skills.title}</h2>
             </div>
             <p className="body-large mb-0 md:col-span-4 md:col-start-9">
-              I’ve used Python, TypeScript/Node, and Java/Spring Boot in real
-              systems. The right choice depends on the job in front of me.
+              {copy.skills.intro}
             </p>
           </div>
 
@@ -270,12 +228,12 @@ export default function HomePage() {
         <div className="site-shell">
           <div className="section-grid" data-reveal>
             <div className="md:col-span-4">
-              <p className="eyebrow">Foundation</p>
-              <h2 className="section-title mb-0">Education & credentials.</h2>
+              <p className="eyebrow">{copy.foundation.eyebrow}</p>
+              <h2 className="section-title mb-0">{copy.foundation.title}</h2>
             </div>
             <div className="md:col-span-7 md:col-start-6">
               <section className="mb-14">
-                <h3 className="mono-label mb-6 text-muted-foreground">Education</h3>
+                <h3 className="mono-label mb-6 text-muted-foreground">{copy.foundation.education}</h3>
                 <div className="border-t border-border">
                   {education.map((item) => (
                     <div
@@ -300,7 +258,7 @@ export default function HomePage() {
 
               <section>
                 <h3 className="mono-label mb-6 text-muted-foreground">
-                  Certifications
+                  {copy.foundation.certifications}
                 </h3>
                 <div className="border-t border-border">
                   {certifications.map((item) => (
@@ -313,15 +271,17 @@ export default function HomePage() {
                           <p className="mb-0 font-display text-xl font-semibold tracking-[-0.025em]">
                             {item.name}
                           </p>
-                          {item.status !== "Completed" ? (
+                          {item.state !== "completed" ? (
                             <span
                               className={
-                                item.status === "In progress"
+                                item.state === "in-progress"
                                   ? "mono-label border border-accent px-2 py-0.5 text-accent"
                                   : "mono-label border border-border px-2 py-0.5 text-muted-foreground"
                               }
                             >
-                              {item.status}
+                              {item.state === "expired"
+                                ? copy.foundation.expired
+                                : copy.foundation.inProgress}
                             </span>
                           ) : null}
                         </div>
@@ -345,13 +305,13 @@ export default function HomePage() {
       >
         <div className="site-shell py-20 md:py-32" data-reveal>
           <p className="mono-label mb-5 text-accent-inverted">
-            Available for the next team
+            {copy.contact.eyebrow}
           </p>
           <h2 className="mb-8 max-w-5xl font-display text-[clamp(3rem,8vw,8rem)] font-bold leading-[0.88] tracking-[-0.065em]">
-            If the work looks relevant, let’s talk.
+            {copy.contact.title}
           </h2>
           <p className="mb-8 max-w-2xl text-lg opacity-70 md:text-xl">
-            {profile.availability} {profile.authorization}
+            {copy.contact.body}
           </p>
           <div className="flex flex-wrap gap-3">
             <a

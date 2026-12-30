@@ -5,16 +5,16 @@ import { useEffect, useRef } from "react";
 
 type Theme = "dark" | "light";
 
-function applyTheme(theme: Theme, button: HTMLButtonElement) {
+type Labels = { toLight: string; toDark: string };
+
+function applyTheme(theme: Theme, button: HTMLButtonElement, labels: Labels) {
   const root = document.documentElement;
   root.classList.remove("dark", "light");
   root.classList.add(theme);
   button.setAttribute("aria-pressed", String(theme === "light"));
   button.setAttribute(
     "aria-label",
-    theme === "dark"
-      ? "Switch to light color theme"
-      : "Switch to dark color theme",
+    theme === "dark" ? labels.toLight : labels.toDark,
   );
 
   const color = theme === "light" ? "#f6f5f2" : "#080808";
@@ -23,7 +23,7 @@ function applyTheme(theme: Theme, button: HTMLButtonElement) {
     .forEach((meta) => meta.setAttribute("content", color));
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ toLight, toDark }: Labels) {
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -37,8 +37,8 @@ export function ThemeToggle() {
     )
       ? "light"
       : "dark";
-    applyTheme(currentTheme, button);
-  }, []);
+    applyTheme(currentTheme, button, { toLight, toDark });
+  }, [toLight, toDark]);
 
   function handleThemeChange() {
     const button = buttonRef.current;
@@ -54,7 +54,7 @@ export function ThemeToggle() {
       localStorage.setItem("theme", nextTheme);
     } catch {}
 
-    applyTheme(nextTheme, button);
+    applyTheme(nextTheme, button, { toLight, toDark });
     window.setTimeout(() => root.classList.remove("theme-shifting"), 240);
   }
 
@@ -64,7 +64,7 @@ export function ThemeToggle() {
       id="theme-toggle"
       type="button"
       className="relative flex size-11 cursor-pointer items-center justify-center border border-border bg-transparent text-foreground transition-colors duration-150 hover:border-muted-foreground hover:bg-surface-raised"
-      aria-label="Switch to light color theme"
+      aria-label={toLight}
       aria-pressed="false"
       onClick={handleThemeChange}
     >

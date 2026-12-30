@@ -9,8 +9,8 @@ This is a personal job-search portfolio, not an agency or services site.
 
 ## Status
 
-Implemented as a static-exported Next.js application. The homepage and the three
-flagship case-study routes are generated from typed repository content. No
+Implemented as a static-exported Next.js application. The homepage and the five
+flagship case-study routes, in English (`/`) and Spanish (`/es/`), are generated from typed repository content. No
 backend, CMS, analytics, or third-party tracking is included.
 
 Visual direction: **Redline Editorial** — dark-first black, red, and warm-white
@@ -31,10 +31,12 @@ in place of screenshot-heavy cards.
 AGENTS.md / CLAUDE.md / CODEX.md   agent operating rules (byte-identical)
 README.md                          this file
 docs/                              brand and design-system decisions
-src/app/                           App Router pages, metadata, and global tokens
-src/app/work/[slug]/               statically generated flagship case studies
+src/app/(en)/, src/app/(es)/es/    one root layout and route set per language
+src/app/global-not-found.tsx       shared 404
 src/components/                    navigation, theme, project, and diagram UI
-src/data/portfolio.ts              typed content source
+src/data/portfolio.ts              typed content source (English)
+src/data/portfolio.es.ts           the same content in Spanish; edit both together
+src/data/site.ts                   interface copy, locales, and content lookup
 memory/                            evidence-linked project memory
   MEMORY.md                        index — read first
   current-truth.md                 what is true right now
