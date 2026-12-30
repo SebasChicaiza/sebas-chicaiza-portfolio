@@ -53,7 +53,7 @@ export const projects: readonly Project[] = [
     slug: "mundo-textil",
     title: "Mundo Textil",
     kicker: "Internal operations platform",
-    role: "Technical project lead & software engineer",
+    role: "Technical & product lead",
     status: "In production",
     date: "Sep 2026–present",
     location: "Quito, Ecuador",
@@ -147,7 +147,7 @@ export const projects: readonly Project[] = [
     slug: "nurburg-imports",
     title: "Nurburg Imports",
     kicker: "Parts store & quote system",
-    role: "Software & AI engineer, client delivery",
+    role: "Software & AI engineer, two-person team",
     status: "Delivered",
     date: "Aug 2026",
     location: "Quito, Ecuador",
@@ -155,7 +155,7 @@ export const projects: readonly Project[] = [
     tier: 1,
     featured: true,
     summary:
-      "An online store and quotation system for an auto parts business in Quito. Every quote locks in the right customer, vehicle, garage, organization, and pricing rules.",
+      "An online store and quotation system for an auto parts business in Quito, built with a partner. Every quote locks in the right customer, vehicle, garage, organization, and pricing rules.",
     argument:
       "Even after pricing rules change, old quotes keep the exact numbers the customer was given.",
     technologies: [
@@ -177,12 +177,12 @@ export const projects: readonly Project[] = [
         "Permissions had a similar catch. Platform role, organization role, membership status, and effective permissions each mean something different. Merging them into one flat role would have made access bugs hard to trace or audit.",
       ],
       decision: [
-        "I structured the backend in clean layers (Controller → Service → Mapper → Repository → DTO) with OpenAPI docs, centralized error handling, input validation, and a single API response format.",
-        "Each quote stores its own calculation snapshot, so later pricing changes can’t alter it, and finalized quotes are immutable. I kept the four authorization layers separate, backed by permission versioning, session expiry, an authenticated /api/me endpoint, and an admin_audit_events log for sensitive actions.",
-        "I also built in guards for the messy admin edge cases: you can’t lock yourself out, you can’t delete the last admin, and pending or disabled memberships stay visible in the dashboard.",
+        "We structured the backend in clean layers (Controller → Service → Mapper → Repository → DTO) with OpenAPI docs, centralized error handling, input validation, and a single API response format.",
+        "Each quote stores its own calculation snapshot, so later pricing changes can’t alter it, and finalized quotes are immutable. We kept the four authorization layers separate, backed by permission versioning, session expiry, an authenticated /api/me endpoint, and an admin_audit_events log for sensitive actions.",
+        "We also built in guards for the messy admin edge cases: you can’t lock yourself out, you can’t delete the last admin, and pending or disabled memberships stay visible in the dashboard.",
       ],
       outcome: [
-        "I delivered the platform in August 2026 along with the React and Next.js admin dashboard for quoting and access control.",
+        "My partner and I delivered the platform in August 2026 along with the React and Next.js admin dashboard for quoting and access control.",
         "Older quotes keep the exact math they were issued with, and every sensitive admin action follows explicit rules and leaves an audit trail.",
       ],
       decisionQuote:

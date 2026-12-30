@@ -10,7 +10,7 @@ export const projectsEs: readonly Project[] = [
     slug: "mundo-textil",
     title: "Mundo Textil",
     kicker: "Plataforma interna de operaciones",
-    role: "Líder técnico e ingeniero de software",
+    role: "Líder técnico y de producto",
     status: "En producción",
     date: "Sep 2026–actualidad",
     location: "Quito, Ecuador",
@@ -104,7 +104,7 @@ export const projectsEs: readonly Project[] = [
     slug: "nurburg-imports",
     title: "Nurburg Imports",
     kicker: "Tienda y sistema de cotizaciones",
-    role: "Ingeniero de software e IA, entrega a cliente",
+    role: "Ingeniero de software e IA, equipo de dos",
     status: "Entregado",
     date: "Ago 2026",
     location: "Quito, Ecuador",
@@ -112,7 +112,7 @@ export const projectsEs: readonly Project[] = [
     tier: 1,
     featured: true,
     summary:
-      "Tienda en línea y sistema de cotizaciones para repuestos automotrices en Quito. Cada cotización fija el cliente, vehículo, taller, organización y precio exactos.",
+      "Tienda en línea y sistema de cotizaciones para repuestos automotrices en Quito, hecho con un socio. Cada cotización fija el cliente, vehículo, taller, organización y precio exactos.",
     argument:
       "Aunque cambien los precios después, cada cotización mantiene los números exactos que recibió el cliente.",
     technologies: [
@@ -134,12 +134,12 @@ export const projectsEs: readonly Project[] = [
         "Con los permisos pasaba algo parecido. El rol en la plataforma, el rol dentro de una organización, el estado de la membresía y los permisos efectivos son cuatro cosas distintas. Mezclarlas en un solo campo habría complicado cualquier auditoría.",
       ],
       decision: [
-        "Estructuré el backend en capas claras (Controller → Service → Mapper → Repository → DTO), con documentación OpenAPI, manejo centralizado de errores, validación y un formato único de respuesta.",
-        "Cada cotización guarda su propio cálculo, de modo que cambios futuros de precios no la tocan, y al cerrarse queda bloqueada. También mantuve las cuatro capas de autorización separadas, con versiones de permisos, vencimiento de sesión, un endpoint autenticado /api/me y registro de auditoría en admin_audit_events.",
-        "Añadí controles para evitar errores graves de administración: nadie puede bloquearse a sí mismo, borrar al último administrador ni hacer que los accesos pendientes desaparezcan del panel.",
+        "Estructuramos el backend en capas claras (Controller → Service → Mapper → Repository → DTO), con documentación OpenAPI, manejo centralizado de errores, validación y un formato único de respuesta.",
+        "Cada cotización guarda su propio cálculo, de modo que cambios futuros de precios no la tocan, y al cerrarse queda bloqueada. También mantuvimos las cuatro capas de autorización separadas, con versiones de permisos, vencimiento de sesión, un endpoint autenticado /api/me y registro de auditoría en admin_audit_events.",
+        "Añadimos controles para evitar errores graves de administración: nadie puede bloquearse a sí mismo, borrar al último administrador ni hacer que los accesos pendientes desaparezcan del panel.",
       ],
       outcome: [
-        "Entregué la plataforma en agosto de 2026 junto con el panel en React y Next.js para llevar cotizaciones, catálogo y permisos.",
+        "Mi socio y yo entregamos la plataforma en agosto de 2026 junto con el panel en React y Next.js para llevar cotizaciones, catálogo y permisos.",
         "Las cotizaciones viejas conservan el cálculo original, y cada acción sensible de administración pasa por reglas explícitas y queda auditada.",
       ],
       decisionQuote:

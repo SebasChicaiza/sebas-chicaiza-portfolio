@@ -83,7 +83,7 @@ const en = {
     title: "A bit about how I work.",
     paragraphs: [
       "I graduated in Information Systems Engineering in July 2026, here in Quito. By then I was already shipping systems for real businesses and explaining my technical choices to clients directly.",
-      "In October 2025 I started a small software and AI studio. Running it meant handling the whole cycle myself: scoping the problem, picking the stack, running demos, and shipping the final build. Nurburg Imports and several client automations came out of that.",
+      "In October 2025 I started a small software and AI studio. Running it meant handling the whole cycle: scoping the problem, picking the stack, running demos, and shipping the final build. Nurburg Imports, which I built with a partner, and several client automations came out of that.",
       "Right now I lead the internal platform at Mundo Textil and the backend and AI side of Planeiro. I do my best work when I can talk straight to the people who’ll use the app, figure out what’s slowing them down, and stay involved once it’s live.",
     ],
   },
@@ -220,7 +220,7 @@ const es: SiteCopy = {
     title: "Un poco sobre cómo trabajo.",
     paragraphs: [
       "Me gradué en Ingeniería en Sistemas de Información en julio de 2026, aquí en Quito. Para ese momento ya estaba entregando software en producción para empresas reales y explicando mis decisiones técnicas directamente a los clientes.",
-      "En octubre de 2025 fundé un pequeño estudio de software e IA. Llevarlo significó hacerme cargo de todo: entender el problema con el cliente, diseñar la arquitectura, mostrar avances y entregar el sistema listo. De ahí salieron Nurburg Imports y varias automatizaciones.",
+      "En octubre de 2025 fundé un pequeño estudio de software e IA. Llevarlo significó hacerme cargo de todo: entender el problema con el cliente, diseñar la arquitectura, mostrar avances y entregar el sistema listo. De ahí salieron Nurburg Imports, que hice con un socio, y varias automatizaciones.",
       "Hoy lidero la plataforma interna de Mundo Textil y la parte de backend e IA en Planeiro. Trabajo mejor cuando puedo hablar directamente con las personas que van a usar la aplicación, ver qué los frena en su día a día y quedarme cerca cuando ya está en marcha.",
     ],
   },
