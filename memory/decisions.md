@@ -109,3 +109,15 @@ constrained.
 
 - Evidence: AGENTS.md ("Content Truth", "Execution Safety"); empty app tree
 - Updated: 2026-08-05
+
+## Positioning is end-to-end product engineer
+The hero and metadata describe the full path: understand the business, design the solution, deliver it working.
+Nurburg Imports is credited as a two-person project.
+- Evidence: src/data/site.ts; src/data/portfolio.ts; docs/brand-guidelines.md
+- Updated: 2026-12-30
+
+## Each language has its own root layout
+English lives in `src/app/(en)` and Spanish in `src/app/(es)/es`, so each page has the right `lang`. The shared
+404 needs `experimental.globalNotFound`. Edit `portfolio.ts` and `portfolio.es.ts` together.
+- Evidence: next.config.ts; src/components/root-document.tsx
+- Updated: 2026-12-30

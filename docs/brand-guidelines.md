@@ -7,7 +7,7 @@ engineering roles. The portfolio closes the gap between a recent graduation
 date and production-level ownership by showing the decisions inside real
 systems.
 
-Primary line: **I sit down with the people running the business, figure out what they need, design the solution, and deliver it working.** Position him as an end-to-end product engineer (forward-deployed style), never as only a programmer. Never label Sebastian as junior or early-career (his request, 2026-12-30).
+Primary line: **I sit down with the people running the business, figure out what they need, design the solution, and deliver it working.** Positioning: end-to-end product engineer, from the first conversation to a system in use.
 
 ## Voice
 

@@ -1,15 +1,13 @@
 # Current Truth
 
-## Repo state: implemented static portfolio
+## Repo state: live, bilingual static portfolio
 
-The repo contains a Next.js application with a typed homepage, three static
-case-study routes, dark/light themes, architecture diagrams, SEO metadata, and a
-static export. It has been built and checked locally, but it has not been
-deployed and no live claim is valid yet.
+The site is live at https://sebastian-chicaiza-portfolio.vercel.app/ in English and at `/es/` in Spanish.
+Pushing `main` deploys it through Vercel. It has five case studies per language; Mundo Textil and Planeiro come
+first.
 
-- Evidence: package.json; src/app/; src/data/portfolio.ts; `pnpm typecheck`,
-  `pnpm lint`, and `pnpm build` passed 2026-08-05; `out/` contains the export
-- Updated: 2026-08-05
+- Evidence: commit 51b16d1; live URLs loaded 2026-12-30; src/data/site.ts
+- Updated: 2026-12-30
 
 ## What the site is for
 

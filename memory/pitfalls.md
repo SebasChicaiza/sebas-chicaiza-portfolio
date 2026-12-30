@@ -80,3 +80,10 @@ the repository contract.
 - Evidence: Next development-server output on 2026-08-06; next.config.ts;
   `diff -q AGENTS.md CLAUDE.md && diff -q AGENTS.md CODEX.md`
 - Updated: 2026-08-06
+
+## Moving routes left stale generated types
+After moving `page.tsx` files, the type check failed on the old paths inside `.next`.
+- Avoiding signal: when errors point to `.next/**/validator.ts`, delete `.next/types` and `.next/dev/types`, then
+  build again.
+- Evidence: build output 2026-12-30
+- Updated: 2026-12-30
