@@ -7,7 +7,7 @@ engineering roles. The portfolio closes the gap between a recent graduation
 date and production-level ownership by showing the decisions inside real
 systems.
 
-Primary line: **A junior by years, an owner by experience.**
+Primary line: **I work out of Quito and lead systems that are already in production.** Never label Sebastian as junior or early-career (his request, 2026-12-30).
 
 ## Voice
 

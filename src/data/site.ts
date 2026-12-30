@@ -44,7 +44,7 @@ const en = {
   hero: {
     eyebrow: "Backend & AI systems engineer",
     lead: "I build backend systems, automations, and AI agents that still behave when the real world gets messy.",
-    sub: "Junior by years. An owner by experience.",
+    sub: "I work out of Quito and lead systems that are already in production.",
     email: "Email Sebastian",
     signal: "Current signal",
     available: "Open to talk",
@@ -80,7 +80,7 @@ const en = {
   },
   about: {
     eyebrow: "About",
-    title: "I’m early. I’m not starting from zero.",
+    title: "A bit about how I work.",
     paragraphs: [
       "I graduated with a B.S. in Information Systems Engineering in July 2026. By then I was already making production decisions, explaining them to clients, and owning the result.",
       "In October 2025, I founded a small independent software and AI studio. It gave me the chance to handle the whole path: discovery, technical decisions, demos, feedback, and delivery. That is where I delivered Nurburg Imports and business automations for clients.",
@@ -181,7 +181,7 @@ const es: SiteCopy = {
   hero: {
     eyebrow: "Ingeniero de backend e IA",
     lead: "Construyo sistemas de backend, automatizaciones y agentes de IA que siguen funcionando cuando el mundo real se complica.",
-    sub: "Junior por años. Responsable por experiencia.",
+    sub: "Trabajo desde Quito y lidero sistemas que ya están en producción.",
     email: "Escribirme",
     signal: "En este momento",
     available: "Abierto a conversar",
@@ -217,7 +217,7 @@ const es: SiteCopy = {
   },
   about: {
     eyebrow: "Sobre mí",
-    title: "Carrera corta, experiencia real.",
+    title: "Un poco sobre cómo trabajo.",
     paragraphs: [
       "Me gradué de Ingeniería en Sistemas de Información en julio de 2026. Para entonces ya tomaba decisiones en producción, se las explicaba a clientes y respondía por el resultado.",
       "En octubre de 2025 fundé un pequeño estudio independiente de software e IA. Ahí me encargué de todo el camino: entender el problema, tomar las decisiones técnicas, mostrar avances, recibir comentarios y entregar. Así nacieron Nurburg Imports y varias automatizaciones para clientes.",
