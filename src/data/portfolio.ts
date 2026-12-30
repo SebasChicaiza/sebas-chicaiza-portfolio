@@ -35,24 +35,24 @@ export type Project = {
 export const profile = {
   name: "Sebastian Chicaiza",
   title:
-    "AI-First Software Engineer — Backend, Automation, Integrations & LLM Systems",
+    "Software Engineer | Backend, Automation, Integrations & AI Systems",
   location: "Quito, Ecuador",
   timezone: "UTC-5",
   email: "sebastian.erazo275@gmail.com",
   linkedin: "https://www.linkedin.com/in/sebastian-chicaiza",
   github: "https://github.com/SebasChicaiza",
   availability:
-    "Open to backend and AI projects and engineering roles, remote or in Quito.",
+    "I’m open to backend and AI roles or freelance projects, remote or in Quito.",
   authorization:
-    "Ecuadorian work authorization; sponsorship required outside Ecuador.",
-  languages: ["Spanish — native", "English — CEFR C2, Cambridge CAE Grade A"],
+    "I have work authorization in Ecuador; sponsorship is required outside Ecuador.",
+  languages: ["Spanish (native)", "English (CEFR C2, Cambridge CAE Grade A)"],
 } as const;
 
 export const projects: readonly Project[] = [
   {
     slug: "mundo-textil",
     title: "Mundo Textil",
-    kicker: "One platform for daily operations",
+    kicker: "Internal operations platform",
     role: "Technical project lead & software engineer",
     status: "In production",
     date: "Sep 2026–present",
@@ -60,9 +60,9 @@ export const projects: readonly Project[] = [
     tier: 1,
     featured: true,
     summary:
-      "An internal platform that connects sales, approvals, collections, inventory, and purchasing with the company’s ERP. It went from first commit to production in about seven weeks, and employees use it across the company.",
+      "An internal app that connects sales, approvals, collections, inventory, and purchasing to the company’s ERP. We took it from our first lines of code to production in roughly seven weeks, and people across the company use it today.",
     argument:
-      "A salesperson should be able to finish an order without a connection, and the company should receive it exactly once.",
+      "If a salesperson loses signal mid-order, the app saves the draft and syncs it once to the ERP when they reconnect.",
     technologies: [
       "ERP integration",
       "AWS",
@@ -72,34 +72,34 @@ export const projects: readonly Project[] = [
     ],
     caseStudy: {
       intro:
-        "The work started with people. I sat down with sales, finance, operations, and management, mapped how they worked, and turned that into mockups and then into software they use today.",
+        "Before writing code, I sat down with sales, finance, operations, and management to see how work actually moved between them. That turned into mockups, then into the app they use today.",
       problem: [
-        "An order touches several teams: someone sells it, someone approves the credit or the price, someone collects, someone checks stock. The product had to bring those steps together and give each role the screen it needs.",
-        "The scope covers sales orders and pre-sales, approvals, collections, inventory, purchasing, imports, and supplier-invoice reconciliation.",
+        "A single order passes through several teams. Someone takes it, someone approves the credit or price, someone collects payment, and someone checks inventory. We needed one app where each team gets the screen built for its part of the job.",
+        "Altogether, the app handles sales orders and pre-sales, approvals, collections, inventory, purchasing, imports, and supplier-invoice reconciliation.",
       ],
       constraint: [
-        "Salespeople work on tablets and can lose their connection halfway through an order. Retrying a failed send is easy. Making sure the retry never creates a second order is the hard part.",
-        "The ERP was already running the business, so the platform had to write to a live system without disrupting it. We also had around seven weeks and a very small team.",
+        "Sales reps take orders on tablets, and they can lose their connection halfway through one. If the app retries a failed upload, you have to be sure the retry won’t create a duplicate order in the company’s books.",
+        "The ERP was already running the business, so our writes had to land cleanly without disrupting daily work. We also had roughly seven weeks and a very small team.",
       ],
       decision: [
-        "Orders can be drafted offline and wait in a send queue. Each delivery to the ERP is idempotent, so repeating it has the same effect as sending it once.",
-        "I compared the new flow against the existing manual process before relying on it, then ran a four-day pilot with users and worked their feedback into the release.",
-        "I directed one engineer and AI coding agents while designing and building alongside them. Automated tests, coverage floors, and written architecture decisions kept that pace under control.",
+        "Orders work offline first. Reps save drafts on their tablets into a send queue, and every delivery to the ERP is idempotent, so retries can’t create duplicates.",
+        "Before anyone relied on it, I ran the new flow side by side against the manual process to catch discrepancies. Then we ran a four-day pilot with real users and folded their feedback into the launch.",
+        "I led one engineer and AI coding agents while designing and writing code alongside them. Keeping that speed safe meant leaning on automated tests, coverage floors, and written architecture decisions.",
       ],
       outcome: [
-        "The platform is in production, used by employees across the company, and writes to the live ERP.",
-        "The project had passed 4,800 automated tests by late October 2026, with all 114 end-to-end checks green. Those are project figures, shared with the team and its tooling.",
+        "The app is in production, used across the company, and writing directly to the live ERP.",
+        "By late October 2026, the project had passed 4,800 automated tests, with all 114 end-to-end checks passing. Those numbers belong to the whole project, shared across the team and its tooling.",
       ],
       decisionQuote:
-        "Losing the connection can delay an order. It should never lose it or send it twice.",
+        "Even if the tablet goes offline, the order still reaches the ERP once.",
       diagram: "operations",
     },
   },
   {
     slug: "planeiro",
     title: "Planeiro",
-    kicker: "Rules before recommendations",
-    role: "Backend & AI lead, co-founded with a small team",
+    kicker: "AI-assisted travel marketplace",
+    role: "Co-founder · Backend & AI lead",
     status: "Live",
     date: "Feb 2026–present",
     location: "Remote",
@@ -107,9 +107,9 @@ export const projects: readonly Project[] = [
     tier: 1,
     featured: true,
     summary:
-      "A travel platform where you describe your trip to an AI, compare real activities, and book them. The catalogue has more than 4,500 activities. I lead the backend and AI architecture alongside the founding team.",
+      "A travel platform where you describe your trip, compare real activities, and book them. It’s live with 4,500+ activities, and I lead the backend and AI architecture alongside the founding team.",
     argument:
-      "The AI can suggest a tour. Only the backend can say what it costs and whether it is available.",
+      "The AI helps you find activities, and the backend checks every price, slot, and payment before you book.",
     technologies: [
       "Java 21 / Spring Boot",
       "Python / LangGraph",
@@ -120,34 +120,34 @@ export const projects: readonly Project[] = [
     ],
     caseStudy: {
       intro:
-        "Planning a trip in a chat feels natural. Selling something in that chat is a different problem, because a confident wrong answer about a price or a date becomes a real charge for a real person.",
+        "Chatting about a trip is fun, right until the chat gets a price or date wrong and someone’s card gets charged. I designed the backend to stop exactly that.",
       problem: [
-        "A traveller might write “a free weekend in Quito with my parents, and my dad has bad knees.” The system has to understand that, find suitable activities, and explain the choice in plain language.",
-        "Behind the conversation sits a full marketplace: catalogue, prices by option and date, quotes, checkout, bookings, cancellations, refunds, and supplier integration.",
+        "Say someone writes, “I’ve got a free weekend in Quito with my parents, and my dad has bad knees.” The app needs to understand what fits that family, pull real options from the catalogue, and explain why they make sense.",
+        "Underneath that chat sits a full marketplace: catalogue, prices by option and date, quotes, checkout, bookings, cancellations, refunds, and supplier integrations.",
       ],
       constraint: [
-        "Language models invent details. In this product an invented price, schedule, or accessibility claim could cost someone money or put them in an activity that does not suit them.",
-        "Payment and supplier confirmation also happen in separate systems. The customer should never be charged for a place that the supplier did not confirm.",
+        "Language models make things up. Here, an invented price, schedule, or accessibility detail can cost someone money or send them somewhere they can’t actually go.",
+        "Payments and supplier confirmations also live in separate systems, so we had to make sure nobody gets charged for a spot a supplier didn’t confirm.",
       ],
       decision: [
-        "I split the responsibilities. Java owns prices, availability, eligibility, and money. PostgreSQL is the source of truth. A separate Python and LangGraph service interprets the request, then recommends and explains activities from the real catalogue.",
-        "Before an answer reaches the traveller, the backend validates it against the catalogue. If the AI service fails, a deterministic fallback keeps the product usable.",
-        "The payment flow follows the same rule: hold the money, confirm the place with the supplier, and only then collect it.",
+        "I split the system in two. Java and Spring Boot own prices, availability, rules, and payments, with PostgreSQL as the source of truth. A separate Python and LangGraph service reads what the traveller asked for, then ranks and explains real activities from the catalogue.",
+        "Every AI answer goes through backend validation against the catalogue before the user sees it. If the AI service goes down, a deterministic fallback keeps the platform usable.",
+        "Checkout follows a simple sequence: hold the payment on Stripe, confirm the spot with the supplier, and only capture the charge once they say yes.",
       ],
       outcome: [
         "Planeiro is live at planeiro.com with more than 4,500 published activities, and real payments opened in December 2026.",
-        "It is a new product, so I don’t publish usage or revenue claims here. The best way to judge it is to open it and plan a day.",
+        "It’s still early, so I’m not putting usage or revenue numbers here. You can open the site and try planning a day yourself.",
       ],
       decisionQuote:
-        "The AI recommends. The backend decides. The traveller pays only for what was confirmed.",
+        "The AI suggests from the catalogue, and you only pay once the supplier confirms.",
       diagram: "marketplace",
     },
   },
   {
     slug: "nurburg-imports",
     title: "Nurburg Imports",
-    kicker: "Quotation integrity",
-    role: "Software & AI Engineer — independent studio / client delivery",
+    kicker: "Parts store & quote system",
+    role: "Software & AI engineer, client delivery",
     status: "Delivered",
     date: "Aug 2026",
     location: "Quito, Ecuador",
@@ -155,9 +155,9 @@ export const projects: readonly Project[] = [
     tier: 1,
     featured: true,
     summary:
-      "An automotive parts e-commerce and quotation platform where every quote has to preserve the right customer, vehicle, garage, organization, and pricing context.",
+      "An online store and quotation system for an auto parts business in Quito. Every quote locks in the right customer, vehicle, garage, organization, and pricing rules.",
     argument:
-      "A quote should still mean the same thing months later, even if the pricing rules have changed.",
+      "Even after pricing rules change, old quotes keep the exact numbers the customer was given.",
     technologies: [
       "Next.js",
       "React",
@@ -167,43 +167,43 @@ export const projects: readonly Project[] = [
     ],
     caseStudy: {
       intro:
-        "The storefront was only the visible part. The harder system sat behind each quotation: customers, vehicles, garages, organizations, collaborators, pricing profiles, statuses, and rules that would keep changing after a quote was issued.",
+        "Behind the storefront is a complicated quoting workflow. Every price depends on the customer, their vehicle, the garage, their organization, and pricing rules that keep changing over time.",
       problem: [
-        "Nurburg Imports needed an automotive parts e-commerce and quotation platform for its business in Quito. A quotation could only be correct if it resolved to the right customer, vehicle, garage, organization, pricing configuration, and collaborators.",
-        "The admin dashboard had to bring the whole operation together: products, customers, quotations, quoted products, pricing rules, users, roles, permissions, and settings. Pending and disabled memberships also needed to remain visible to administrators.",
+        "Nurburg Imports needed an e-commerce store and quoting platform for its auto parts business in Quito. A quote is only accurate if it links the right part, customer, vehicle, garage, organization, collaborators, and pricing profile.",
+        "They also needed an admin dashboard to run day-to-day operations: products, customers, quotes, quoted items, pricing rules, users, roles, permissions, and settings. Admins also needed to see pending and disabled accounts instead of having them disappear.",
       ],
       constraint: [
-        "Pricing rules do not stop changing when a quote is created. If an old quotation were recalculated with today's rules, the system would quietly rewrite the commercial record. Finalized quotes also had to be protected from later edits.",
-        "Access control had a similar trap. Platform role, organization role, membership status, and effective permissions sound related, but they answer different questions. Treating them as one role would make the edge cases harder to explain and audit.",
+        "Pricing rules keep shifting after a quote goes out. If the app recalculated old quotes on the fly, it would quietly rewrite sales history. Finalized quotes also had to stay locked against edits.",
+        "Permissions had a similar catch. Platform role, organization role, membership status, and effective permissions each mean something different. Merging them into one flat role would have made access bugs hard to trace or audit.",
       ],
       decision: [
-        "I structured the backend as Controller → Service → Mapper → Repository → DTO, with OpenAPI documentation, centralized exception handling, validation, and one consistent API response contract.",
-        "The important choice was to preserve the calculation with the quotation. Later pricing changes cannot rewrite it, and a finalized quote becomes immutable. I also kept the four authorization layers separate, with permission versioning, session expiry, an authenticated /api/me endpoint, and admin_audit_events for sensitive actions.",
-        "The safeguards cover the uncomfortable admin cases too: you cannot lock yourself out, remove the last administrator, or make pending and disabled memberships disappear from view.",
+        "I structured the backend in clean layers (Controller → Service → Mapper → Repository → DTO) with OpenAPI docs, centralized error handling, input validation, and a single API response format.",
+        "Each quote stores its own calculation snapshot, so later pricing changes can’t alter it, and finalized quotes are immutable. I kept the four authorization layers separate, backed by permission versioning, session expiry, an authenticated /api/me endpoint, and an admin_audit_events log for sensitive actions.",
+        "I also built in guards for the messy admin edge cases: you can’t lock yourself out, you can’t delete the last admin, and pending or disabled memberships stay visible in the dashboard.",
       ],
       outcome: [
-        "I delivered the platform in August 2026, including a React/Next.js admin dashboard for the commercial and access-control workflows.",
-        "Historical quotations keep the calculation they were issued with. Sensitive administrative actions are protected by explicit rules and recorded in an audit trail.",
+        "I delivered the platform in August 2026 along with the React and Next.js admin dashboard for quoting and access control.",
+        "Older quotes keep the exact math they were issued with, and every sensitive admin action follows explicit rules and leaves an audit trail.",
       ],
       decisionQuote:
-        "Once a quote is final, its calculation belongs to the quote.",
+        "Save the calculation with the quote, and lock it once it’s final.",
       diagram: "quotation",
     },
   },
   {
     slug: "nexi",
     title: "Nexi",
-    kicker: "Proof before action",
-    role: "Software & AI Engineer — independent studio",
+    kicker: "AI front desk for salons & spas",
+    role: "Software & AI engineer, independent studio",
     status: "Built · Not launched",
     date: "2025–2026",
     url: "https://nexalforge.com/en/nexi/spas-salons",
     tier: 2,
     featured: true,
     summary:
-      "A multi-tenant AI front desk for salons and spas, with strict boundaries around bookings, confirmations, tenant data, and the moment a human needs to take over.",
+      "An AI receptionist built to serve multiple salons and spas across WhatsApp, Instagram, and Messenger, with strict rules around bookings, each business’s data, and human handoff.",
     argument:
-      "A chatbot can write the wrong sentence. An agent can take the wrong action. Nexi is designed around that difference.",
+      "The agent can only tell a client their appointment is booked after the booking tool returns proof it went through.",
     technologies: [
       "LangGraph",
       "LangChain",
@@ -214,34 +214,34 @@ export const projects: readonly Project[] = [
     ],
     caseStudy: {
       intro:
-        "Nexi started with a reliability question: how do you stop an agent from turning a confident answer into a false real-world confirmation? In appointment conversations, saying “booked” has to mean the booking actually happened.",
+        "I built Nexi around one practical worry: an AI receptionist sounds confident even when a booking failed. If it tells a salon client “you’re booked,” that appointment has to actually exist.",
       problem: [
-        "The agent is designed to handle FAQs, qualify leads, recommend services, discuss appointments, follow up, and hand conversations to a person across WhatsApp, Instagram, and Messenger.",
-        "It also has to serve different tenants and verticals without becoming a separate codebase for each one. Configuration flows from platform defaults to vertical presets and, finally, tenant-specific choices.",
+        "The agent answers FAQs, qualifies leads, recommends services, helps book appointments, follows up, and hands conversations to staff across WhatsApp, Instagram, and Messenger.",
+        "It also runs for multiple businesses out of one codebase. Settings cascade from platform defaults to industry presets, then down to each salon or spa’s own rules.",
       ],
       constraint: [
-        "A missing provider, service, or location cannot be filled with a plausible guess. Booking calls may be retried. Conversations arrive incomplete. Tenant tokens and telemetry also need to be handled carefully.",
-        "A prompt cannot enforce all of that. The system needs hard boundaries around tools and appointment actions, and it needs a clean route to a human when the agent should stop acting on its own.",
+        "Clients leave details out all the time. If the stylist, service, or branch is missing, the agent has to ask instead of guessing. Booking calls also get retried, and every business’s tokens and logs have to stay isolated.",
+        "Prompt instructions alone won’t hold those lines reliably. The backend needs hard rules around every tool call and a clean way to hand the chat to a human when the agent runs out of certainty.",
       ],
       decision: [
-        "The loop is plan → govern → execute → reflect → respond. Governance runs before an external action. After execution, a proof gate decides whether the agent has enough evidence to confirm anything to the user.",
-        "Booking operations are idempotent, and missing information is represented explicitly so the conversation can continue without guessing. Tool boundaries, appointment controls, human handoff, privacy-conscious logs, and securely stored tenant tokens are part of the system—not instructions left inside a prompt.",
-        "I migrated components to LangGraph and ran shadow comparisons against the previous path. Spanish language detection is included as well.",
+        "Every turn runs through a five-step loop: plan, govern, execute, reflect, respond. Checks run before any external call, and a proof gate verifies the tool output before the agent can confirm a booking.",
+        "Booking calls are idempotent, and missing fields stay explicitly blank so the chat keeps going without guesswork. Tool limits, human handoff, privacy-conscious logs, and securely stored tenant tokens all live in code.",
+        "I moved core pieces over to LangGraph and ran shadow comparisons against the older path to check behavior before switching. It also detects Spanish automatically.",
       ],
       outcome: [
-        "Nexi is built and has not launched commercially. Its central rule is already clear: confidence is not proof, especially when the agent is talking about an external action.",
-        "I have researched or planned integrations for Boulevard, Mindbody/Booker, Meevo, Phorest, Square Appointments, Vagaro, Fresha, and GlossGenius. They remain research and planning targets; they are not released or operational.",
+        "Nexi is built, though it hasn’t launched commercially yet. The core architecture is in place: the agent stays quiet about a booking until a tool proves it succeeded.",
+        "I researched or planned integrations for Boulevard, Mindbody/Booker, Meevo, Phorest, Square Appointments, Vagaro, Fresha, and GlossGenius. Those are still planning targets, not live integrations.",
       ],
       decisionQuote:
-        "The agent does not get to say “booked” because it sounds likely. The tool result has to prove it.",
+        "An AI receptionist can only say “you’re booked” once the tool proves it.",
       diagram: "agent",
     },
   },
   {
     slug: "astrowest-migration",
     title: "Astrowest cloud migration",
-    kicker: "Continuity under pressure",
-    role: "Freelance Software Engineer",
+    kicker: "Live e-commerce migration",
+    role: "Freelance software engineer",
     status: "Delivered",
     date: "Sep 2025–Jun 2026",
     location: "New York City · Remote",
@@ -249,9 +249,9 @@ export const projects: readonly Project[] = [
     tier: 1,
     featured: true,
     summary:
-      "A live e-commerce move from DigitalOcean to Google Cloud: roughly 900 products, thousands of images, customer-facing pages, and transactional data, migrated with zero data loss.",
+      "Moved a live online store from DigitalOcean to Google Cloud: about 900 products, thousands of images, customer pages, and transaction data, all transferred with zero data loss.",
     argument:
-      "The hard part was not starting a new server. It was moving a working store without breaking the business around it.",
+      "Moving a live store means keeping products, images, and transaction data intact while fixing issues as they pop up.",
     technologies: [
       "Google Cloud",
       "DigitalOcean",
@@ -262,57 +262,57 @@ export const projects: readonly Project[] = [
     ],
     caseStudy: {
       intro:
-        "There was no clean pause button for this migration. The store was already operating, so every infrastructure decision had to protect the business and its data while problems surfaced in real time.",
+        "Moving a store that already has customers is a lot less forgiving than launching a new one. Astrowest was up and running, so I had to protect its data while fixing problems as they came up.",
       problem: [
-        "Astrowest needed to move its production WordPress/WooCommerce store from DigitalOcean to Google Cloud. It held roughly 900 products, thousands of images, customer-facing pages, and transactional data.",
-        "The wider engagement included a TypeScript workflow to keep WooCommerce and Wayfair inventory and catalogue data in sync, plus a staging server for PageSpeed-driven testing before production changes went out.",
+        "Astrowest needed to move its live WordPress and WooCommerce store from DigitalOcean to Google Cloud. That meant roughly 900 products, thousands of images, customer-facing pages, and transactional data.",
+        "As part of the same contract, I built a TypeScript workflow to keep WooCommerce and Wayfair inventory synced, and set up a staging server to test PageSpeed improvements before touching production.",
       ],
       constraint: [
-        "The store was serving customers. Data loss was not an acceptable trade-off, and the work could not be treated like a clean deployment. Problems crossed the server, WordPress, plugins, and custom scripts.",
-        "The concentrated migration took roughly one week. I had to diagnose and resolve each issue where it appeared instead of hiding it behind a long rewrite.",
+        "Customers were actively using the store, so losing data was off the table. Issues cut across the server setup, WordPress, plugins, and custom scripts.",
+        "The core migration happened over roughly one intense week. Whatever broke, I had to diagnose and fix it on the spot.",
       ],
       decision: [
-        "I treated files, server configuration, images, customer-facing pages, and transactional data as one continuity boundary. A reachable virtual machine was not enough; the store had to arrive intact.",
-        "I kept performance experiments on a staging server until they were ready for rollout. The WooCommerce and Wayfair catalogue sync stayed in its own TypeScript workflow instead of becoming another moving part inside the migration.",
+        "I treated the files, server config, images, store pages, and transactional data as one package so nothing got left behind during cutover.",
+        "Performance tweaks stayed on the staging server until they proved out. I also kept the WooCommerce-to-Wayfair sync in its own TypeScript workflow so it wouldn’t tangle with the server move.",
       ],
       outcome: [
-        "The production environment moved from DigitalOcean to Google Cloud with zero data loss.",
-        "The client also had a staging path for performance experiments and an inventory/catalogue sync workflow that reduced manual catalogue maintenance.",
+        "The store moved cleanly from DigitalOcean to Google Cloud with zero data loss.",
+        "Astrowest also ended up with a staging environment for speed work and an automated inventory sync that cut down manual catalogue updates.",
       ],
       decisionQuote:
-        "A new server coming online was not the finish line. The store and its data had to arrive intact.",
+        "Every product, image, and transaction had to land on Google Cloud intact.",
       diagram: "migration",
     },
   },
   {
     slug: "sonora-red",
     title: "Sonora Red",
-    kicker: "Secure creative marketplace",
-    role: "Software Engineer",
+    kicker: "Music & film marketplace",
+    role: "Software engineer",
     status: "Completed",
     date: "Jun 2026",
     url: "https://sonorared.com",
     tier: 1,
     featured: false,
     summary:
-      "A marketplace connecting musicians with film and television production companies across Ibero-America, with separate onboarding and controlled review of submitted media.",
+      "A platform connecting musicians with film and TV producers across Ibero-America, with separate onboarding flows and controlled review of submitted material.",
     argument:
-      "Object storage, signed access-controlled downloads, administrative review, and auditability protect submitted creative material.",
+      "Submitted files live in object storage with signed, access-controlled downloads and an audit trail for every review.",
     technologies: ["Object storage", "Signed downloads", "Access control"],
   },
   {
     slug: "ticketya",
     title: "Ticketya",
-    kicker: "Business rules made explicit",
+    kicker: "Joint degree thesis",
     role: "Degree thesis",
     status: "Completed · Defended",
     date: "Jul 2026",
     tier: 1,
     featured: false,
     summary:
-      "My degree thesis, developed and defended jointly: a mass-event platform with capacity rules, five-minute reservation holds, gated publication, unique QR tickets, and explicit status machines.",
+      "My joint degree thesis: an event platform with capacity rules, five-minute ticket holds, unique QR codes, and checks that block publishing until tickets are configured.",
     argument:
-      "The implementation is paired with functional requirements, acceptance criteria, data models, layered architecture, and a documented security rationale.",
+      "Shipped alongside full engineering docs: functional requirements, acceptance criteria, data models, architecture, and security rationale.",
     technologies: [
       "Next.js",
       "Spring Boot",
@@ -324,7 +324,7 @@ export const projects: readonly Project[] = [
   {
     slug: "ecuacopia-automation",
     title: "Enterprise automation",
-    kicker: "Automation inside existing systems",
+    kicker: "Internal ops automation",
     role: "Solutions Intern & L1 Support Lead",
     status: "Delivered",
     date: "Jan–May 2025",
@@ -332,45 +332,45 @@ export const projects: readonly Project[] = [
     tier: 1,
     featured: false,
     summary:
-      "Python automation integrated with internal client systems recovered approximately 40 hours of team effort. I also designed an internal licensing platform with SoftExpert and SOAP APIs.",
+      "Built a Python script plugged into internal client systems that saved the team around 40 hours of manual work, and designed an internal licensing platform using SoftExpert and SOAP APIs.",
     argument:
-      "The work sat inside enterprise workflows spanning ScannerVision, DocuClass, internal systems, licensing, and L1 support.",
+      "Worked inside live enterprise workflows across ScannerVision, DocuClass, internal licensing, and L1 support.",
     technologies: ["Python", "SOAP", "SoftExpert", "Enterprise workflows"],
   },
   {
     slug: "pucemprende",
     title: "PUCEmprende",
-    kicker: "Coordinated delivery",
+    kicker: "Front-end & team lead",
     role: "Front-end Lead",
     status: "Completed",
     date: "May–Jul 2025",
     tier: 1,
     featured: false,
     summary:
-      "I led the responsive Vue 3 implementation and UX flows while coordinating a five-person team working with Laravel APIs, JWT authentication, and CI/CD.",
+      "Led the responsive Vue 3 frontend and UX flows while coordinating a five-person team building against Laravel APIs, JWT auth, and CI/CD.",
     argument:
-      "Front-end leadership included the implementation and the coordination required to keep a shared delivery moving.",
+      "Owned the frontend build and kept a five-person team shipping together.",
     technologies: ["Vue 3", "Bootstrap", "Laravel", "REST APIs", "JWT"],
   },
   {
     slug: "sirma",
     title: "SIRMA",
-    kicker: "Systems for constrained contexts",
+    kicker: "Medical records system",
     role: "Architecture & development lead",
     status: "Completed",
     date: "Mar–Jul 2025",
     tier: 1,
     featured: false,
     summary:
-      "An integrated medical records system for rural and underserved deployment, designed to digitize records and reduce transcription errors.",
+      "A digital medical records app built for rural and underserved clinics, focused on cutting transcription mistakes and keeping patient data organized.",
     argument:
-      "The system used Vue 3, NestJS, and MySQL, with Gemini-based analysis experiments kept distinct from the dependable records workflow.",
+      "Built with Vue 3, NestJS, and MySQL, keeping Gemini analysis experiments separate from the core records flow.",
     technologies: ["Vue 3", "NestJS", "MySQL", "Gemini experiments"],
   },
   {
     slug: "paws-and-tails",
     title: "Paws & Tails",
-    kicker: "Web and mobile commerce",
+    kicker: "University project",
     role: "University project",
     status: "Completed",
     date: "May 2025",
@@ -378,9 +378,9 @@ export const projects: readonly Project[] = [
     tier: 1,
     featured: false,
     summary:
-      "A university e-commerce project across web and mobile, with a product catalogue, backend services, caching, load testing, and an Azure deployment.",
+      "A university e-commerce build across web and mobile (Vue, C#/.NET, and Flutter on Azure) with a product catalogue, backend services, caching, and load testing.",
     argument:
-      "One commerce domain was expressed across Vue, C#/.NET, and Flutter clients without publishing unverified performance claims.",
+      "One product catalogue and backend serving both web and mobile apps on Azure.",
     technologies: ["Vue", "C#/.NET", "Flutter", "Azure", "Caching"],
   },
 ];

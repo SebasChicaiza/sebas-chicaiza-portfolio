@@ -9,17 +9,17 @@ export const projectsEs: readonly Project[] = [
   {
     slug: "mundo-textil",
     title: "Mundo Textil",
-    kicker: "Una plataforma para la operación diaria",
-    role: "Líder técnico del proyecto e ingeniero de software",
+    kicker: "Plataforma interna de operaciones",
+    role: "Líder técnico e ingeniero de software",
     status: "En producción",
     date: "Sep 2026–actualidad",
     location: "Quito, Ecuador",
     tier: 1,
     featured: true,
     summary:
-      "Una plataforma interna que conecta ventas, aprobaciones, cobranzas, inventario y compras con el ERP de la empresa. Pasó del primer commit a producción en unas siete semanas y la usan empleados de toda la empresa.",
+      "Aplicación interna que conecta ventas, aprobaciones, cobranzas, inventario y compras con el ERP de la empresa. En unas siete semanas pasó de cero a producción, y hoy la usan en toda la empresa.",
     argument:
-      "Un vendedor debe poder terminar un pedido sin conexión, y la empresa debe recibirlo exactamente una vez.",
+      "Si falla la señal durante un pedido, queda guardado y entra al ERP una sola vez cuando vuelve la conexión.",
     technologies: [
       "Integración con ERP",
       "AWS",
@@ -29,34 +29,34 @@ export const projectsEs: readonly Project[] = [
     ],
     caseStudy: {
       intro:
-        "El trabajo empezó con las personas. Me senté con ventas, finanzas, operaciones y gerencia, entendí cómo trabajaban y lo convertí en maquetas, y luego en el software que usan hoy.",
+        "Antes de programar, me senté con ventas, finanzas, operaciones y gerencia para ver cómo trabajaban en la práctica. Eso se convirtió en maquetas y luego en la aplicación que usan hoy.",
       problem: [
-        "Un pedido pasa por varios equipos: alguien lo vende, alguien aprueba el crédito o el precio, alguien cobra y alguien revisa el stock. El producto tenía que unir esos pasos y darle a cada rol la pantalla que necesita.",
-        "Abarca pedidos y preventas, aprobaciones, cobranzas, inventario, compras, importaciones y conciliación de facturas de proveedores.",
+        "Un pedido pasa por varias áreas: alguien lo toma, alguien aprueba el crédito o el precio, alguien cobra y alguien revisa el inventario. Había que juntar todo en un solo lugar y darle a cada rol su propia vista.",
+        "En total cubre pedidos y preventas, aprobaciones, cobranzas, inventario, compras, importaciones y conciliación de facturas de proveedores.",
       ],
       constraint: [
-        "Los vendedores trabajan en tabletas y pueden perder la conexión a mitad de un pedido. Reintentar un envío fallido es fácil. Lo difícil es asegurar que el reintento nunca cree un segundo pedido.",
-        "El ERP ya sostenía la operación, así que la plataforma tenía que escribir en un sistema en uso sin interrumpirlo. Además, teníamos unas siete semanas y un equipo muy pequeño.",
+        "Los vendedores trabajan en tabletas y pueden quedarse sin señal a mitad de un pedido. Si la aplicación reintenta un envío que falló, ese reintento no puede crear un pedido duplicado.",
+        "El ERP ya sostenía toda la operación, así que teníamos que escribir en un sistema vivo sin frenar el trabajo diario. Además contábamos con unas siete semanas y un equipo muy pequeño.",
       ],
       decision: [
-        "Los pedidos se pueden preparar sin conexión y esperan en una cola de envío. Cada entrega al ERP es idempotente: repetirla tiene el mismo efecto que enviarla una sola vez.",
-        "Comparé el flujo nuevo con el proceso manual antes de depender de él. Después hicimos un piloto de cuatro días con usuarios e incorporé sus comentarios a la versión final.",
-        "Dirigí a un ingeniero y a agentes de IA mientras diseñaba y programaba con ellos. Las pruebas automatizadas, los mínimos de cobertura y las decisiones de arquitectura por escrito mantuvieron ese ritmo bajo control.",
+        "Los pedidos se guardan sin conexión en una cola de envío. Cada escritura hacia el ERP es idempotente, así que si un envío se repite, el resultado es exactamente el mismo que enviarlo una vez.",
+        "Antes de depender del sistema nuevo, lo comparé en paralelo contra el proceso manual. Después hicimos un piloto de cuatro días con usuarios reales e incorporé sus comentarios antes de pasar a producción.",
+        "Coordiné a un ingeniero y a agentes de IA mientras diseñaba y programaba con ellos. Las pruebas automatizadas, los mínimos de cobertura y las decisiones de arquitectura documentadas mantuvieron ese ritmo bajo control.",
       ],
       outcome: [
-        "La plataforma está en producción, la usan empleados de toda la empresa y escribe en el ERP real.",
-        "A finales de octubre de 2026 el proyecto superaba las 4.800 pruebas automatizadas, con las 114 comprobaciones de extremo a extremo aprobadas. Son cifras del proyecto, compartidas con el equipo y sus herramientas.",
+        "La plataforma está en producción, la usan equipos de toda la empresa y escribe directamente en el ERP.",
+        "A finales de octubre de 2026 el proyecto superaba las 4.800 pruebas automatizadas, con las 114 verificaciones de extremo a extremo en verde. Son cifras del proyecto completo, compartidas con el equipo y las herramientas.",
       ],
       decisionQuote:
-        "Perder la conexión puede retrasar un pedido. Nunca debe perderlo ni enviarlo dos veces.",
+        "Aunque la tableta se quede sin señal, el pedido llega al ERP una sola vez.",
       diagram: "operations",
     },
   },
   {
     slug: "planeiro",
     title: "Planeiro",
-    kicker: "Primero las reglas, después las recomendaciones",
-    role: "Líder de backend e IA, cofundado con un equipo pequeño",
+    kicker: "Plataforma de viajes con IA",
+    role: "Cofundador · Líder de backend e IA",
     status: "En línea",
     date: "Feb 2026–actualidad",
     location: "Remoto",
@@ -64,9 +64,9 @@ export const projectsEs: readonly Project[] = [
     tier: 1,
     featured: true,
     summary:
-      "Una plataforma de viajes donde le cuentas tu plan a una IA, comparas actividades reales y las reservas. El catálogo tiene más de 4.500 actividades. Lidero la arquitectura del backend y de la IA junto al equipo fundador.",
+      "Una plataforma de viajes donde cuentas tu plan, comparas actividades reales y reservas. Ya tiene más de 4.500 actividades publicadas, y lidero el backend y la IA junto al equipo fundador.",
     argument:
-      "La IA puede sugerir un tour. Solo el backend puede decir cuánto cuesta y si está disponible.",
+      "La IA te ayuda a elegir actividades, y el backend revisa precios, disponibilidad y pagos antes de reservar.",
     technologies: [
       "Java 21 / Spring Boot",
       "Python / LangGraph",
@@ -77,34 +77,34 @@ export const projectsEs: readonly Project[] = [
     ],
     caseStudy: {
       intro:
-        "Planear un viaje en un chat es natural. Vender algo en ese chat es otro problema: una respuesta equivocada sobre un precio o una fecha termina en un cobro real a una persona real.",
+        "Planear un viaje por chat es muy cómodo, hasta que el chat se inventa un precio o una fecha y termina cobrándole mal a alguien. Diseñé el backend para evitar justo eso.",
       problem: [
-        "Un viajero puede escribir: «tengo un fin de semana libre en Quito con mis papás, y a mi papá le duelen las rodillas». El sistema tiene que entenderlo, encontrar actividades adecuadas y explicar la elección con palabras sencillas.",
-        "Detrás de la conversación hay un marketplace completo: catálogo, precios por opción y fecha, cotizaciones, pagos, reservas, cancelaciones, reembolsos e integración con el proveedor.",
+        "Alguien puede escribir: «tengo un fin de semana libre en Quito con mis padres, y a mi padre le duelen las rodillas». La aplicación tiene que entender esa situación, buscar opciones reales en el catálogo y explicar por qué encajan.",
+        "Detrás de ese chat hay toda una operación de comercio: catálogo, precios por fecha y opción, cotizaciones, pagos, reservas, cancelaciones, reembolsos e integración con proveedores.",
       ],
       constraint: [
-        "Los modelos de lenguaje inventan detalles. Aquí, un precio, un horario o un dato de accesibilidad inventado puede costarle dinero a alguien o llevarlo a una actividad que no le conviene.",
-        "Además, el pago y la confirmación del proveedor ocurren en sistemas distintos. Nunca se debe cobrar por un cupo que el proveedor no confirmó.",
+        "Los modelos de lenguaje se inventan detalles con facilidad. Aquí, un precio, horario o dato de accesibilidad mal dado cuesta dinero o mete a alguien en una actividad que no puede hacer.",
+        "Además, el cobro y la confirmación del proveedor ocurren en sistemas distintos, así que nadie puede pagar por una reserva que el proveedor no haya confirmado.",
       ],
       decision: [
-        "Separé las responsabilidades. Java controla precios, disponibilidad, condiciones y dinero. PostgreSQL es la fuente de verdad. Un servicio aparte en Python y LangGraph interpreta el pedido, y luego recomienda y explica actividades del catálogo real.",
-        "Antes de que una respuesta llegue al viajero, el backend la valida contra el catálogo. Si el servicio de IA falla, una alternativa determinista mantiene el producto utilizable.",
-        "El pago sigue la misma regla: retener el dinero, confirmar el cupo con el proveedor y solo entonces cobrar.",
+        "Separé el sistema en dos. Java con Spring Boot controla precios, disponibilidad, reglas y cobros, usando PostgreSQL como fuente de verdad. Aparte, un servicio en Python y LangGraph interpreta el mensaje y recomienda actividades reales del catálogo.",
+        "Cada respuesta de la IA pasa por una validación del backend contra el catálogo antes de mostrarse. Si el servicio de IA falla, una ruta determinista permite seguir usando la plataforma.",
+        "Con los pagos aplicamos una secuencia clara: retenemos el dinero en Stripe, confirmamos la reserva con el proveedor y solo cobramos cuando la aprueba.",
       ],
       outcome: [
-        "Planeiro está en línea en planeiro.com con más de 4.500 actividades publicadas, y los pagos reales se abrieron en diciembre de 2026.",
-        "Es un producto nuevo, así que aquí no publico cifras de uso ni de ingresos. La mejor forma de evaluarlo es abrirlo y planear un día.",
+        "Planeiro está activo en planeiro.com con más de 4.500 actividades publicadas, y los pagos reales se abrieron en diciembre de 2026.",
+        "Es un producto recién salido, así que no publico cifras de uso ni de ingresos. Lo mejor para conocerlo es entrar y planear un día de viaje.",
       ],
       decisionQuote:
-        "La IA recomienda. El backend decide. El viajero paga solo por lo que se confirmó.",
+        "La IA propone desde el catálogo, y solo pagas cuando el proveedor confirma.",
       diagram: "marketplace",
     },
   },
   {
     slug: "nurburg-imports",
     title: "Nurburg Imports",
-    kicker: "Cotizaciones que no cambian solas",
-    role: "Ingeniero de software e IA, proyecto para cliente",
+    kicker: "Tienda y sistema de cotizaciones",
+    role: "Ingeniero de software e IA, entrega a cliente",
     status: "Entregado",
     date: "Ago 2026",
     location: "Quito, Ecuador",
@@ -112,9 +112,9 @@ export const projectsEs: readonly Project[] = [
     tier: 1,
     featured: true,
     summary:
-      "Una plataforma de venta y cotización de repuestos automotrices donde cada cotización conserva el cliente, el vehículo, el taller, la organización y el precio correctos.",
+      "Tienda en línea y sistema de cotizaciones para repuestos automotrices en Quito. Cada cotización fija el cliente, vehículo, taller, organización y precio exactos.",
     argument:
-      "Una cotización debe significar lo mismo meses después, aunque las reglas de precios hayan cambiado.",
+      "Aunque cambien los precios después, cada cotización mantiene los números exactos que recibió el cliente.",
     technologies: [
       "Next.js",
       "React",
@@ -124,33 +124,33 @@ export const projectsEs: readonly Project[] = [
     ],
     caseStudy: {
       intro:
-        "La tienda era solo la parte visible. Detrás de cada cotización había un sistema más difícil: clientes, vehículos, talleres, organizaciones, colaboradores, perfiles de precios, estados y reglas que seguirían cambiando después de emitirla.",
+        "Detrás de la tienda había un flujo de cotizaciones complejo: cada precio depende del cliente, su vehículo, el taller, la organización y reglas que cambian con el tiempo.",
       problem: [
-        "Nurburg Imports necesitaba una plataforma de venta y cotización de repuestos para su negocio en Quito. Una cotización solo era correcta si correspondía al cliente, vehículo, taller, organización, configuración de precios y colaboradores adecuados.",
-        "El panel de administración debía reunir toda la operación: productos, clientes, cotizaciones, productos cotizados, reglas de precios, usuarios, roles, permisos y configuración. Los accesos pendientes o desactivados también debían seguir visibles para los administradores.",
+        "Nurburg Imports necesitaba vender y cotizar repuestos desde una sola plataforma en Quito. Para que una cotización sea correcta, tiene que cruzar bien el repuesto, cliente, vehículo, taller, organización, colaboradores y perfil de precios.",
+        "También hacía falta un panel administrativo para llevar toda la operación: productos, clientes, cotizaciones, productos cotizados, reglas de precios, usuarios, roles, permisos y configuración. Los accesos pendientes o desactivados debían seguir visibles para los administradores.",
       ],
       constraint: [
-        "Las reglas de precios siguen cambiando después de crear una cotización. Si una cotización antigua se recalculara con las reglas de hoy, el sistema reescribiría en silencio el registro comercial. Las cotizaciones finalizadas también debían quedar protegidas.",
-        "El control de acceso tenía una trampa parecida. El rol en la plataforma, el rol en la organización, el estado de la membresía y los permisos efectivos responden a preguntas distintas. Tratarlos como un solo rol haría más difícil explicar y auditar los casos límite.",
+        "Los precios no se quedan quietos después de mandar una cotización. Si el sistema la recalculara con las reglas nuevas, alteraría el historial comercial sin avisar. Y una vez cerrada, nadie debería poder editarla.",
+        "Con los permisos pasaba algo parecido. El rol en la plataforma, el rol dentro de una organización, el estado de la membresía y los permisos efectivos son cuatro cosas distintas. Mezclarlas en un solo campo habría complicado cualquier auditoría.",
       ],
       decision: [
-        "Organicé el backend en capas Controller → Service → Mapper → Repository → DTO, con documentación OpenAPI, manejo centralizado de errores, validación y un formato de respuesta único.",
-        "La decisión importante fue guardar el cálculo junto con la cotización. Los cambios de precio posteriores no la reescriben, y una cotización finalizada es inmutable. También mantuve separadas las cuatro capas de autorización, con versiones de permisos, vencimiento de sesión y un registro de auditoría para las acciones sensibles.",
-        "Las protecciones cubren los casos incómodos: un administrador no puede bloquearse a sí mismo, eliminar al último administrador ni hacer desaparecer los accesos pendientes.",
+        "Estructuré el backend en capas claras (Controller → Service → Mapper → Repository → DTO), con documentación OpenAPI, manejo centralizado de errores, validación y un formato único de respuesta.",
+        "Cada cotización guarda su propio cálculo, de modo que cambios futuros de precios no la tocan, y al cerrarse queda bloqueada. También mantuve las cuatro capas de autorización separadas, con versiones de permisos, vencimiento de sesión, un endpoint autenticado /api/me y registro de auditoría en admin_audit_events.",
+        "Añadí controles para evitar errores graves de administración: nadie puede bloquearse a sí mismo, borrar al último administrador ni hacer que los accesos pendientes desaparezcan del panel.",
       ],
       outcome: [
-        "Entregué la plataforma en agosto de 2026, con un panel en React y Next.js para la gestión comercial y el control de acceso.",
-        "Las cotizaciones históricas conservan el cálculo con el que se emitieron. Las acciones administrativas sensibles siguen reglas explícitas y quedan registradas.",
+        "Entregué la plataforma en agosto de 2026 junto con el panel en React y Next.js para llevar cotizaciones, catálogo y permisos.",
+        "Las cotizaciones viejas conservan el cálculo original, y cada acción sensible de administración pasa por reglas explícitas y queda auditada.",
       ],
       decisionQuote:
-        "Cuando una cotización es final, su cálculo le pertenece a la cotización.",
+        "Cada cotización guarda su propio cálculo y se bloquea al cerrarla.",
       diagram: "quotation",
     },
   },
   {
     slug: "nexi",
     title: "Nexi",
-    kicker: "Pruebas antes de confirmar",
+    kicker: "Recepcionista con IA para salones",
     role: "Ingeniero de software e IA, estudio independiente",
     status: "Construido · Sin lanzar",
     date: "2025–2026",
@@ -158,9 +158,9 @@ export const projectsEs: readonly Project[] = [
     tier: 2,
     featured: true,
     summary:
-      "Una recepcionista con IA para salones y spas, con límites estrictos sobre las reservas, las confirmaciones, los datos de cada negocio y el momento en que debe intervenir una persona.",
+      "Recepcionista con IA para salones y spas en WhatsApp, Instagram y Messenger, con reglas estrictas para agendar citas, separar datos de cada negocio y pasar la conversación a una persona.",
     argument:
-      "Un chatbot puede escribir una frase equivocada. Un agente puede ejecutar una acción equivocada. Nexi está diseñado alrededor de esa diferencia.",
+      "El agente solo puede decirle al cliente que su cita está reservada cuando la herramienta confirma que realmente se creó.",
     technologies: [
       "LangGraph",
       "LangChain",
@@ -171,34 +171,34 @@ export const projectsEs: readonly Project[] = [
     ],
     caseStudy: {
       intro:
-        "Nexi empezó con una pregunta de confiabilidad: ¿cómo evitas que un agente convierta una respuesta segura en una confirmación falsa? En una conversación sobre citas, decir «reservado» tiene que significar que la reserva existe.",
+        "Diseñé Nexi a partir de una preocupación muy concreta: una IA suena convencida incluso cuando una reserva falló. Si le dice a un cliente «ya tienes cita», esa cita tiene que existir.",
       problem: [
-        "El agente está diseñado para responder preguntas, calificar interesados, recomendar servicios, conversar sobre citas, dar seguimiento y pasar la conversación a una persona en WhatsApp, Instagram y Messenger.",
-        "También debe atender a distintos negocios sin convertirse en un código separado para cada uno. La configuración va de los valores de la plataforma a los de cada sector y, por último, a los de cada negocio.",
+        "El agente responde dudas frecuentes, califica interesados, recomienda servicios, coordina citas, hace seguimiento y pasa conversaciones al equipo humano en WhatsApp, Instagram y Messenger.",
+        "También atiende a varios negocios desde un mismo código. La configuración baja por niveles: valores base de la plataforma, ajustes por sector y reglas propias de cada salón o spa.",
       ],
       constraint: [
-        "Si falta el profesional, el servicio o el local, el agente no puede adivinarlo. Las llamadas de reserva pueden repetirse. Las conversaciones llegan incompletas. Las credenciales y los registros de cada negocio también requieren cuidado.",
-        "Un prompt no puede garantizar todo eso. El sistema necesita límites firmes sobre las herramientas y las reservas, y un camino claro hacia una persona cuando el agente deba detenerse.",
+        "En un chat siempre faltan datos. Si no está claro el profesional, el servicio o la sede, el agente debe preguntar en vez de inventar. Además, las reservas pueden reintentarse y los datos de cada negocio van separados.",
+        "Confiarle todo eso a las instrucciones del modelo no alcanza. Hacen falta límites firmes en el código sobre cada herramienta y una salida limpia hacia una persona cuando el agente no tiene certeza.",
       ],
       decision: [
-        "El ciclo es planear → controlar → ejecutar → revisar → responder. El control ocurre antes de cualquier acción externa. Después, una comprobación decide si hay evidencia suficiente para confirmar algo al usuario.",
-        "Las reservas son idempotentes y la información faltante se representa de forma explícita, para seguir la conversación sin adivinar. Los límites de las herramientas, el paso a una persona y la protección de datos forman parte del sistema.",
-        "Migré componentes a LangGraph y comparé en paralelo sus resultados con los del camino anterior. También incluye detección de español.",
+        "Cada turno sigue cinco pasos: planear, validar reglas, ejecutar, revisar y responder. Los controles corren antes de tocar nada externo, y una comprobación revisa la respuesta de la herramienta antes de confirmar una cita.",
+        "Las reservas son idempotentes y los datos que faltan se marcan como pendientes para preguntar sin inventar. Los límites de herramientas, el paso a una persona, el registro privado y los tokens seguros están en el código.",
+        "Migré piezas clave a LangGraph y comparé en paralelo sus respuestas contra la versión anterior antes de cambiar nada. También detecta español de forma automática.",
       ],
       outcome: [
-        "Nexi está construido y no ha tenido un lanzamiento comercial. Su regla central ya está clara: sonar seguro no es una prueba, sobre todo cuando el agente habla de una acción externa.",
-        "Investigué o planifiqué integraciones con Boulevard, Mindbody/Booker, Meevo, Phorest, Square Appointments, Vagaro, Fresha y GlossGenius. Siguen siendo objetivos de investigación y no están en funcionamiento.",
+        "Nexi está construido, pero todavía no se ha lanzado al mercado. Su regla central quedó resuelta en código: el agente nunca confirma una reserva sin prueba de la herramienta.",
+        "Investigué o planifiqué integraciones con Boulevard, Mindbody/Booker, Meevo, Phorest, Square Appointments, Vagaro, Fresha y GlossGenius. Por ahora siguen siendo planes de integración y no están activas.",
       ],
       decisionQuote:
-        "El agente solo puede decir «reservado» cuando el resultado de la herramienta lo demuestra.",
+        "Solo puede decir «reservado» cuando la herramienta prueba que la cita existe.",
       diagram: "agent",
     },
   },
   {
     slug: "astrowest-migration",
     title: "Migración de Astrowest",
-    kicker: "Continuidad bajo presión",
-    role: "Ingeniero de software freelance",
+    kicker: "Migración de tienda en vivo",
+    role: "Ingeniero de software independiente",
     status: "Entregado",
     date: "Sep 2025–jun 2026",
     location: "Nueva York · Remoto",
@@ -206,9 +206,9 @@ export const projectsEs: readonly Project[] = [
     tier: 1,
     featured: true,
     summary:
-      "El traslado de una tienda en línea activa de DigitalOcean a Google Cloud: unos 900 productos, miles de imágenes, páginas de clientes y datos de transacciones, sin pérdida de datos.",
+      "Trasladé una tienda activa de DigitalOcean a Google Cloud: unos 900 productos, miles de imágenes, páginas y datos de transacciones, sin pérdida de datos.",
     argument:
-      "Encender un servidor nuevo era la parte fácil. Lo difícil era mover una tienda en funcionamiento sin romper el negocio.",
+      "Mover una tienda mientras sigue atendiendo clientes significa cuidar productos, imágenes y datos sin romper la operación.",
     technologies: [
       "Google Cloud",
       "DigitalOcean",
@@ -219,32 +219,32 @@ export const projectsEs: readonly Project[] = [
     ],
     caseStudy: {
       intro:
-        "Esta migración no tenía botón de pausa. La tienda ya operaba, así que cada decisión debía proteger el negocio y sus datos mientras los problemas aparecían en tiempo real.",
+        "Mudar de servidor una tienda que ya tiene clientes no es como empezar una desde cero. Astrowest estaba en plena operación, así que tuve que resolver cada fallo cuidando sus datos.",
       problem: [
-        "Astrowest necesitaba mover su tienda WordPress/WooCommerce de DigitalOcean a Google Cloud. Tenía unos 900 productos, miles de imágenes, páginas de clientes y datos de transacciones.",
-        "El trabajo también incluyó un proceso en TypeScript para sincronizar el inventario y el catálogo entre WooCommerce y Wayfair, y un servidor de pruebas para medir mejoras de velocidad antes de publicarlas.",
+        "Astrowest necesitaba mover su tienda WordPress y WooCommerce de DigitalOcean a Google Cloud. Había unos 900 productos, miles de imágenes, páginas de clientes y datos de transacciones.",
+        "Dentro del mismo trabajo construí un proceso en TypeScript para sincronizar el catálogo e inventario entre WooCommerce y Wayfair, y un servidor de pruebas para medir mejoras de velocidad antes de publicarlas.",
       ],
       constraint: [
-        "La tienda estaba atendiendo clientes y perder datos era inaceptable. Los problemas cruzaban el servidor, WordPress, los plugins y los scripts propios.",
-        "La migración se concentró en cerca de una semana. Tuve que diagnosticar y resolver cada problema donde aparecía.",
+        "La tienda atendía clientes reales, así que perder datos no era opción. Los fallos cruzaban el servidor, WordPress, los plugins y los scripts propios.",
+        "El grueso de la migración tomó cerca de una semana. Cada problema que aparecía había que diagnosticarlo y arreglarlo en el momento.",
       ],
       decision: [
-        "Traté los archivos, la configuración del servidor, las imágenes, las páginas y las transacciones como una sola unidad. La tienda tenía que llegar completa.",
-        "Mantuve los experimentos de velocidad en un servidor de pruebas hasta que estuvieron listos. La sincronización con Wayfair quedó en su propio proceso para no complicar la migración.",
+        "Traté los archivos, la configuración del servidor, las imágenes, las páginas y las transacciones como un solo bloque para que nada se quedara atrás en el cambio.",
+        "Las pruebas de velocidad quedaron aisladas en el entorno de pruebas hasta validar que funcionaban. La sincronización con Wayfair corrió en su propio proceso en TypeScript para no mezclarla con la mudanza.",
       ],
       outcome: [
-        "La tienda pasó de DigitalOcean a Google Cloud sin pérdida de datos.",
-        "El cliente también quedó con un entorno de pruebas y una sincronización de inventario que redujo el mantenimiento manual del catálogo.",
+        "La tienda quedó operando en Google Cloud sin pérdida de datos.",
+        "El cliente también se quedó con un servidor de pruebas para trabajar la velocidad y una sincronización que le quitó mantenimiento manual al catálogo.",
       ],
       decisionQuote:
-        "El trabajo terminaba cuando la tienda y sus datos llegaban completos.",
+        "Productos, imágenes y transacciones tenían que llegar intactos a Google Cloud.",
       diagram: "migration",
     },
   },
   {
     slug: "sonora-red",
     title: "Sonora Red",
-    kicker: "Marketplace creativo seguro",
+    kicker: "Plataforma para música y cine",
     role: "Ingeniero de software",
     status: "Completado",
     date: "Jun 2026",
@@ -252,9 +252,9 @@ export const projectsEs: readonly Project[] = [
     tier: 1,
     featured: false,
     summary:
-      "Un marketplace que conecta a músicos con productoras de cine y televisión de Iberoamérica, con registros separados y revisión del material enviado.",
+      "Una plataforma que conecta a músicos con productoras de cine y televisión en Iberoamérica, con registros separados y revisión controlada del material que suben.",
     argument:
-      "El almacenamiento, las descargas con acceso controlado, la revisión administrativa y la auditoría protegen el material creativo.",
+      "Los archivos van a almacenamiento de objetos con descargas firmadas, control de acceso y auditoría de cada revisión.",
     technologies: [
       "Almacenamiento de archivos",
       "Descargas firmadas",
@@ -264,22 +264,22 @@ export const projectsEs: readonly Project[] = [
   {
     slug: "ticketya",
     title: "Ticketya",
-    kicker: "Reglas de negocio explícitas",
+    kicker: "Tesis de grado en equipo",
     role: "Tesis de grado",
     status: "Completado · Defendido",
     date: "Jul 2026",
     tier: 1,
     featured: false,
     summary:
-      "Mi tesis de grado, desarrollada y defendida en equipo: una plataforma para eventos masivos con control de aforo, reservas temporales de cinco minutos, publicación controlada y entradas con código QR único.",
+      "Mi tesis de grado, hecha y defendida en equipo: una plataforma de eventos con control de aforo, reservas de cinco minutos, códigos QR únicos y bloqueo de publicación hasta configurar las entradas.",
     argument:
-      "Incluye requisitos funcionales, criterios de aceptación, modelos de datos, arquitectura por capas y justificación de seguridad.",
+      "La entregamos con toda la documentación: requisitos funcionales, criterios de aceptación, modelos de datos, arquitectura y seguridad.",
     technologies: ["Next.js", "Spring Boot", "Java/JPA", "PostgreSQL", "JWT"],
   },
   {
     slug: "ecuacopia-automation",
     title: "Automatización empresarial",
-    kicker: "Automatizar dentro de lo que ya existe",
+    kicker: "Automatización interna",
     role: "Pasante de soluciones y líder de soporte L1",
     status: "Entregado",
     date: "Ene–may 2025",
@@ -287,45 +287,45 @@ export const projectsEs: readonly Project[] = [
     tier: 1,
     featured: false,
     summary:
-      "Una automatización en Python integrada con sistemas internos recuperó unas 40 horas de trabajo del equipo. También diseñé una plataforma interna de licencias con SoftExpert y APIs SOAP.",
+      "Escribí un script en Python conectado a sistemas internos de clientes que le ahorró al equipo unas 40 horas de trabajo manual, y diseñé una plataforma interna de licencias con SoftExpert y APIs SOAP.",
     argument:
-      "El trabajo se integró en procesos con ScannerVision, DocuClass, sistemas internos, licencias y soporte L1.",
+      "Trabajé dentro de flujos reales con ScannerVision, DocuClass, licencias internas y soporte nivel 1.",
     technologies: ["Python", "SOAP", "SoftExpert", "Procesos empresariales"],
   },
   {
     slug: "pucemprende",
     title: "PUCEmprende",
-    kicker: "Entrega coordinada",
+    kicker: "Frontend y coordinación",
     role: "Líder de frontend",
     status: "Completado",
     date: "May–jul 2025",
     tier: 1,
     featured: false,
     summary:
-      "Lideré la implementación en Vue 3 y los flujos de experiencia de usuario, y coordiné a un equipo de cinco personas que trabajaba con APIs en Laravel, JWT y CI/CD.",
+      "Lideré el frontend adaptable en Vue 3 y los flujos de usuario mientras coordinaba a un equipo de cinco personas trabajando con APIs en Laravel, JWT y CI/CD.",
     argument:
-      "El liderazgo incluyó la implementación y la coordinación necesaria para que la entrega avanzara.",
+      "Me encargué del frontend y de mantener coordinada la entrega del equipo de cinco personas.",
     technologies: ["Vue 3", "Bootstrap", "Laravel", "APIs REST", "JWT"],
   },
   {
     slug: "sirma",
     title: "SIRMA",
-    kicker: "Sistemas para contextos con pocos recursos",
+    kicker: "Historias clínicas digitales",
     role: "Líder de arquitectura y desarrollo",
     status: "Completado",
     date: "Mar–jul 2025",
     tier: 1,
     featured: false,
     summary:
-      "Un sistema integrado de historias clínicas pensado para zonas rurales y con pocos recursos, para digitalizar registros y reducir errores de transcripción.",
+      "Sistema de historias clínicas pensado para centros de salud rurales y con pocos recursos, para pasar registros a digital y reducir errores de transcripción.",
     argument:
-      "Usa Vue 3, NestJS y MySQL, con los experimentos de análisis con Gemini separados del flujo principal de registros.",
+      "Hecho con Vue 3, NestJS y MySQL, manteniendo los experimentos con Gemini separados del flujo principal de historias.",
     technologies: ["Vue 3", "NestJS", "MySQL", "Experimentos con Gemini"],
   },
   {
     slug: "paws-and-tails",
     title: "Paws & Tails",
-    kicker: "Comercio web y móvil",
+    kicker: "Proyecto universitario",
     role: "Proyecto universitario",
     status: "Completado",
     date: "May 2025",
@@ -333,9 +333,9 @@ export const projectsEs: readonly Project[] = [
     tier: 1,
     featured: false,
     summary:
-      "Un proyecto universitario de comercio electrónico con versión web y aplicación móvil, catálogo de productos, backend, caché, pruebas de carga y despliegue en Azure.",
+      "Proyecto universitario de comercio electrónico con web y aplicación móvil (Vue, C#/.NET y Flutter en Azure), catálogo de productos, caché y pruebas de carga.",
     argument:
-      "Un mismo catálogo para clientes en Vue y Flutter, con servicios en C#/.NET.",
+      "Un solo catálogo y un backend en C#/.NET para la web en Vue y la aplicación en Flutter.",
     technologies: ["Vue", "C#/.NET", "Flutter", "Azure", "Caché"],
   },
 ];

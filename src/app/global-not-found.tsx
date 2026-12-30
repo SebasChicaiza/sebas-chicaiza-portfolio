@@ -13,20 +13,20 @@ export default function GlobalNotFound() {
       className="site-shell flex min-h-[70dvh] items-center py-20"
     >
       <div>
-        <p className="eyebrow">404 / Route not found</p>
-        <h1 className="section-title">This path doesn’t resolve.</h1>
+        <p className="eyebrow">404</p>
+        <h1 className="section-title">This page isn’t here.</h1>
         <p className="body-large mb-8">
-          The system is working. The requested page is not part of it.
+          The link might be outdated, or the address has a typo.
           <span lang="es" className="mt-2 block">
-            Esta página no existe.
+            Esta página no existe. Puedes volver al inicio.
           </span>
         </p>
         <a href="/" className="button-primary">
           <ArrowLeft aria-hidden="true" className="size-4" />
-          Return home
+          Back to home
         </a>
         <a href="/es/" lang="es" className="button-secondary ml-3">
-          Ir al inicio
+          Volver al inicio
         </a>
       </div>
     </main>
